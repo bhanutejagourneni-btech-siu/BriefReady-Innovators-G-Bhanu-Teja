@@ -1,0 +1,14 @@
+{
+  "services": {
+    "backend": {
+      "root": "backend",
+      "framework": "express",
+      "routePrefix": "/api"
+    },
+    "app": {
+      "root": ".",
+      "framework": "vite",
+      "routePrefix": "/"
+    }
+  }
+}
