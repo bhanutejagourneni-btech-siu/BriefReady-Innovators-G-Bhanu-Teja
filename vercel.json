@@ -2,13 +2,16 @@
   "services": {
     "backend": {
       "root": "backend",
-      "framework": "express",
-      "routePrefix": "/api"
+      "framework": "express"
     },
     "app": {
       "root": ".",
-      "framework": "vite",
-      "routePrefix": "/"
+      "framework": "vite"
     }
-  }
+  },
+  "rewrites": [
+    { "source": "/api", "destination": { "service": "backend" } },
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "app" } }
+  ]
 }
