@@ -27,14 +27,21 @@ useEffect(() => {
   async function analyse() {
     if (!text.trim()) return
     setLoading(true)
-    const { data, error } = await supabase.functions.invoke('analyse-brief', {
+        let { data, error } = await supabase.functions.invoke('generate-brief', {
       body: { brief: text }
     })
+    if (error || !data || data.error) {
+      const backup = await supabase.functions.invoke('analyse-brief', {
+        body: { brief: text }
+      })
+      data = backup.data
+      error = backup.error
+    }
     setLoading(false)
-    if (error || data?.error) { alert ('Gemini: ' + (data?.error|| error.message)); return }
-    const r = {
+    if (error || data?.error) { alert('AI: ' + (data?.error || error.message)); return }
+     const r = {
       confirmed: data.confirmed || [],
-      yetToConfirm: data.yetToConfirm || [],
+      yetToConfirm: data.yetoconfirm || data.yetToConfirm || [],
       unclear: data.unclear || [],
       missing: data.missing || [],
       questions: data.questions || []
@@ -51,6 +58,15 @@ useEffect(() => {
     .map((q,i) => `${i + 1}. ${q}`)
   .join('\n'))
   alert("Questions copied")
+}
+ function deleteBrief(i) {
+  const h = history.filter((_, x) => x !== i)
+  setHistory(h)
+  localStorage.setItem('briefs', JSON.stringify(h))
+}
+function clearHistory() {
+  setHistory([])
+  localStorage.removeItem('briefs')
 }
   if (recovery && user) return <Reset user={user} done={() => setRecovery(false)} />
 if (!user) return <Auth />
@@ -120,13 +136,19 @@ if (!user) return <Auth />
 )}
 
       {history.length > 0 && (
-        <section className="history">
-          <h2>History</h2>
-          {history.map((h, i) => (
-            <p key={i} onClick={() => setText(h.text)}>{h.date} — {h.text.slice(0, 60)}...</p>
-          ))}
-        </section>
-      )}
+  <section className="history">
+    <h2>History</h2>
+    <button onClick={clearHistory}>Clear all</button>
+    {history.map((h, i) => (
+      <p key={i}>
+        <span onClick={() => setText(h.text)}>
+          {h.date} - {h.text.slice(0, 60)}...
+        </span>
+        <button onClick={() => deleteBrief(i)}>Delete</button>
+      </p>
+    ))}
+  </section>
+)}
     </div>
   )
 }

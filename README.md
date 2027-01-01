@@ -7,4 +7,4 @@
 5.Unclear:Particular terms which are given Clearly
 6.We will have the questions that freelancer asks the client.
 You can copy them and paste them to client'whatsapp or email
-We will have history of the saved prompts which we have given 
+We will have history of the saved prompts which we have given 6
