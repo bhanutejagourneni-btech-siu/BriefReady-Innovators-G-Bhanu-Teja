@@ -46,3 +46,38 @@ h2 { font-size: 22px; margin-top: 0; }
 .check { display: block; padding: 6px 0; cursor: pointer; }
 .check.pending { color: red; }
 .check.done { color: green; }
+.profile-wrap { position: relative; }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: none; cursor: pointer; font-weight: bold;
+  background: #4f46e5; color: white; font-size: 16px;
+  display:flex;justify-content: center; align-items:center;
+  padding:0 ; line-height: 1;
+}
+.profile-box {
+  position: absolute; right: 0; top: 48px;
+  background: white; color: black; padding: 12px;
+  border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  min-width: 180px; z-index: 10;
+}
+.profile-name { font-weight: bold; margin: 0; }
+.profile-id { color: gray; font-size: 13px; margin: 4px 0 12px; }
+.logout-btn {
+  width: 100%; background: red; color: white;
+  border: none; padding: 8px; border-radius: 6px; cursor: pointer;
+}
+.clear-btn, .delete-btn {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 6px 16px;
+  font-size: 13px;
+  background: #1f2937;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.clear-btn:hover, .delete-btn:hover {
+  background: #b91c1c;
+}

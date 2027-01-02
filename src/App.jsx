@@ -4,8 +4,8 @@ import { supabase } from './supabase.js'
 import Auth from './Auth.jsx'
 
 
-
 export default function App() {
+    const[showProfile,setShowProfile] = useState(false)
     const [user, setUser] = useState(null)
     const [checked, setChecked] = useState({})
     const [recovery,setRecovery] = useState(false)
@@ -60,11 +60,14 @@ useEffect(() => {
   alert("Questions copied")
 }
  function deleteBrief(i) {
+  if (!window.confirm("Delete this brief?")) return
+
   const h = history.filter((_, x) => x !== i)
   setHistory(h)
   localStorage.setItem('briefs', JSON.stringify(h))
-}
+ }  
 function clearHistory() {
+  if (!window.confirm("Clear all history? This cannot be get undone.")) return
   setHistory([])
   localStorage.removeItem('briefs')
 }
@@ -74,10 +77,18 @@ if (!user) return <Auth />
     <div className="page">
               <div className="topbar">
         <h1>BriefReady</h1>
-        <div>
-          <span>{user.user_metadata?.full_name || user.email}(ID: {user.id.slice(0,8)}) </span>
-          <button onClick={() => supabase.auth.signOut()}>Logout</button>
-        </div>
+      <div className="profile-wrap">
+  <button className="avatar" onClick={() => setShowProfile(!showProfile)}>
+    {(user.user_metadata?.full_name || user.email)[0].toUpperCase()}
+  </button>
+  {showProfile && (
+    <div className="profile-box">
+      <p className="profile-name">{user.user_metadata?.full_name || user.email}</p>
+      <p className="profile-id">ID: {user.id.slice(0,8)}</p>
+      <button className="logout-btn" onClick={() => supabase.auth.signOut()}>Logout</button>
+    </div>
+  )}
+</div>
       </div>
       <p className="sub">Paste a messy client request. Get a clear checklist, and see what is unclear or missing.</p>
 
@@ -138,13 +149,13 @@ if (!user) return <Auth />
       {history.length > 0 && (
   <section className="history">
     <h2>History</h2>
-    <button onClick={clearHistory}>Clear all</button>
+    <button className = "clear-btn" onClick={clearHistory}>Clear all</button>
     {history.map((h, i) => (
       <p key={i}>
         <span onClick={() => setText(h.text)}>
           {h.date} - {h.text.slice(0, 60)}...
         </span>
-        <button onClick={() => deleteBrief(i)}>Delete</button>
+        <button class = "delete-btn"onClick={() => deleteBrief(i)}>Delete</button>
       </p>
     ))}
   </section>
