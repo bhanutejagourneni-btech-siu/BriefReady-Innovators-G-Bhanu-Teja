@@ -72,7 +72,7 @@ export default function Auth() {
         {mode !== 'forgot' && passField('Password', password, setPassword)}
         {mode === 'signup' && (<>
           {passField('Confirm Password', confirm, setConfirm)}
-          <label>Your Security Question</label>
+          <label>For Security Write any common question you remember</label>
           <input value={question} onChange={e => setQuestion(e.target.value)} placeholder="Ex: What is my favourite teacher name?" />
           <label>Answer</label>
           <input value={answer} onChange={e => setAnswer(e.target.value)} placeholder="Write your answer" />
